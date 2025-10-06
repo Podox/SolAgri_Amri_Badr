@@ -187,34 +187,5 @@ groq.api.key=your_groq_api_key
 - **Renewable Energy Companies**: Estimate project requirements
 - **Students & Researchers**: Learn about solar energy in agriculture
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 📞 Support
-
-For support and questions:
-- Email: info@solagri.com
-- Phone: (555) 123-4567
-- Create an issue in the repository
-
-## 🔮 Future Enhancements
-
-- [ ] Weather integration for more accurate predictions
-- [ ] Mobile application
-- [ ] Multi-language support
-- [ ] Advanced analytics dashboard
-- [ ] Integration with IoT sensors
-- [ ] Carbon footprint calculations
-
----
 
 **SolAgri** - Empowering agriculture through sustainable solar solutions. 🌱⚡
