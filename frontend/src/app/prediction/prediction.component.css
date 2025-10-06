@@ -1,0 +1,20 @@
+.toggle-checkbox {
+  right: 0;
+  z-index: 0;
+  border-color: #e5e7eb;
+  transition: all 0.3s ease-in-out;
+}
+
+.toggle-label {
+  width: 48px;
+  background-color: #e5e7eb;
+}
+
+.toggle-checkbox:checked {
+  right: 24px;
+  border-color: #059669;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+  background-color: #059669;
+}

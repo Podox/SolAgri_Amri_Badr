@@ -1,0 +1,178 @@
+<!-- navbar -->
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Make a New Prediction</h1>
+      <p class="text-gray-600">Fill in the details below to get your agricultural prediction</p>
+    </div>
+
+    <form [formGroup]="predictionForm" (ngSubmit)="onSubmit()" class="bg-white rounded-xl shadow-lg p-6 space-y-6">
+      <!-- Seed Type -->
+      <div class="space-y-2">
+        <label for="seed" class="block text-sm font-medium text-gray-700">Seed Type</label>
+        <div class="relative">
+          <input
+            type="text"
+            id="seed"
+            formControlName="seed"
+            class="block w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-150 ease-in-out"
+            placeholder="Enter seed type"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Land Surface -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="landSurface" class="block text-sm font-medium text-gray-700">Land Surface (m²)</label>
+          <span class="text-xs text-gray-500">Minimum: 100 m²</span>
+        </div>
+        <div class="relative">
+          <input
+            type="number"
+            id="landSurface"
+            formControlName="landSurface"
+            class="block w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-150 ease-in-out"
+            [class.border-red-300]="predictionForm.get('landSurface')?.value < 100"
+            placeholder="Enter land surface (min. 100)"
+            min="100"
+            step="1"
+            required
+          />
+          <span class="absolute right-3 top-3 text-gray-400">m²</span>
+          <p *ngIf="predictionForm.get('landSurface')?.value < 100" class="mt-1 text-sm text-red-600">
+            Minimum area of 100 m² required for accurate prediction
+          </p>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">A larger area ensures more reliable crop predictions</p>
+      </div>
+
+      <!-- Water Depth -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="waterDepth" class="block text-sm font-medium text-gray-700">Water Depth (m)</label>
+          <span class="text-xs text-gray-500">Minimum: 30m</span>
+        </div>
+        <div class="relative">
+          <input
+            type="number"
+            id="waterDepth"
+            formControlName="waterDepth"
+            class="block w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-150 ease-in-out"
+            [class.border-red-300]="predictionForm.get('waterDepth')?.value < 0.3"
+            placeholder="Enter water depth (min. 0.3)"
+            min="30"
+            step="0.1"
+            required
+          />
+          <span class="absolute right-3 top-3 text-gray-400">m</span>
+          <p *ngIf="predictionForm.get('waterDepth')?.value < 0.3" class="mt-1 text-sm text-red-600">
+            Minimum depth of 30,48 m to prevent surface contaminants
+          </p>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Adequate water depth ensures proper water quality</p>
+      </div>
+
+      <!-- Water Traveling Distance -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="waterTravelingDistance" class="block text-sm font-medium text-gray-700">Water Traveling Distance (m)</label>
+          <span class="text-xs text-gray-500">Minimum: 1 m</span>
+        </div>
+        <div class="relative">
+          <input
+            type="number"
+            id="waterTravelingDistance"
+            formControlName="waterTravelingDistance"
+            class="block w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-150 ease-in-out"
+            [class.border-red-300]="predictionForm.get('waterTravelingDistance')?.value < 1"
+            placeholder="Enter traveling distance (min. 1)"
+            min="1"
+            step="0.1"
+            required
+          />
+          <span class="absolute right-3 top-3 text-gray-400">m</span>
+          <p *ngIf="predictionForm.get('waterTravelingDistance')?.value < 1" class="mt-1 text-sm text-red-600">
+            Minimum distance of 1 m required for proper water distribution
+          </p>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">Ensures effective water distribution across the field</p>
+      </div>
+
+      <!-- Soil Type -->
+      <div class="space-y-2">
+        <label for="soilType" class="block text-sm font-medium text-gray-700">Soil Type (Optional)</label>
+        <select
+          id="soilType"
+          formControlName="soilType"
+          class="block w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-150 ease-in-out bg-white"
+        >
+          <option value="">Select Soil Type</option>
+          <option value="sandy">Sandy</option>
+          <option value="clay">Clay</option>
+          <option value="loam">Loam</option>
+        </select>
+      </div>
+
+      <!-- Public/Private Toggle -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="isPublic" class="text-sm font-medium text-gray-700">Make Prediction Public</label>
+          <div class="relative inline-block w-12 mr-2 align-middle select-none">
+            <input
+              type="checkbox"
+              id="isPublic"
+              formControlName="isPublic"
+              class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform duration-200 ease-in-out"
+            />
+            <label
+              for="isPublic"
+              class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"
+            ></label>
+          </div>
+        </div>
+        <p class="text-sm text-gray-500">
+          Public predictions will be visible to all users without requiring authentication
+        </p>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-4">
+        <button
+          type="submit"
+          class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-150 ease-in-out transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+          [disabled]="loading || predictionForm.get('landSurface')?.value < 100 || predictionForm.get('waterDepth')?.value < 0.3 || predictionForm.get('waterTravelingDistance')?.value < 1"
+        >
+          <span *ngIf="!loading">Make Prediction</span>
+          <span *ngIf="loading" class="flex items-center">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Processing...
+          </span>
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error" class="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+        <p class="text-red-600 text-sm">{{ error }}</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .toggle-checkbox:checked {
+    @apply: right-0 border-green-600;
+    right: 0;
+    border-color: #059669;
+  }
+  .toggle-checkbox:checked + .toggle-label {
+    @apply: bg-green-600;
+    background-color: #059669;
+  }
+</style>

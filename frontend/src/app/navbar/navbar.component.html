@@ -1,0 +1,103 @@
+<header class="sticky top-0 z-50 w-full border-b bg-white">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="flex h-16 items-center justify-between">
+      <div class="flex items-center gap-2">
+        <a routerLink="/" class="flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-green-600 mr-2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <span class="text-xl font-bold text-green-800">SolAgri</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        <ng-container *ngIf="!loggedIn; else loggedInBlock">
+          <a routerLink="/login" class="nav-link" [class.active]="currentPath === '/login'">Login</a>
+          <a routerLink="/register" class="nav-link" [class.active]="currentPath === '/register'">Register</a>
+          <a routerLink="/" class="nav-link" [class.active]="currentPath === '/'">Home</a>
+          <a routerLink="/public-predictions" class="nav-link" [class.active]="currentPath === '/public-predictions'">Public Predictions</a>
+        </ng-container>
+
+        <ng-template #loggedInBlock>
+          <a routerLink="/" class="nav-link" [class.active]="currentPath === '/'">Home</a>
+          <a routerLink="/predict" class="nav-link" [class.active]="currentPath === '/predict'">Predict</a>
+          <a routerLink="/predictions" class="nav-link" [class.active]="currentPath === '/predictions'">Predictions</a>
+          <a routerLink="/public-predictions" class="nav-link" [class.active]="currentPath === '/public-predictions'">Public Predictions</a>
+          <a routerLink="/support" class="nav-link" [class.active]="currentPath === '/support'">Support</a>
+          <a *ngIf="isAdmin" routerLink="/support/admin-support" 
+             class="nav-link" [class.active]="currentPath === '/support/admin-support'">Admin</a>
+          <button (click)="logout()" class="logout-btn">
+            Logout
+          </button>
+        </ng-template>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button (click)="toggleMobileMenu()" 
+              class="md:hidden inline-flex items-center justify-center rounded-md text-sm font-medium 
+                     transition-colors focus-visible:outline-none focus-visible:ring-2 
+                     focus-visible:ring-green-500 focus-visible:ring-offset-2 
+                     hover:bg-gray-100 h-10 w-10 p-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+             class="h-6 w-6" [class.hidden]="isMobileMenuOpen">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+             class="h-6 w-6" [class.hidden]="!isMobileMenuOpen">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="md:hidden">
+    <div *ngIf="isMobileMenuOpen" class="mobile-menu-overlay" (click)="toggleMobileMenu()"></div>
+    <nav class="mobile-menu" [class.hidden]="!isMobileMenuOpen">
+      <div class="px-4 py-6 space-y-4">
+        <ng-container *ngIf="!loggedIn; else mobileLoggedInBlock">
+          <a routerLink="/login" class="nav-link block py-2" 
+             [class.active]="currentPath === '/login'" (click)="toggleMobileMenu()">Login</a>
+          <a routerLink="/register" class="nav-link block py-2" 
+             [class.active]="currentPath === '/register'" (click)="toggleMobileMenu()">Register</a>
+          <a routerLink="/" class="nav-link block py-2" 
+             [class.active]="currentPath === '/'" (click)="toggleMobileMenu()">Home</a>
+          <a routerLink="/public-predictions" class="nav-link block py-2" 
+             [class.active]="currentPath === '/public-predictions'" (click)="toggleMobileMenu()">Public Predictions</a>
+        </ng-container>
+
+        <ng-template #mobileLoggedInBlock>
+          <a routerLink="/" class="nav-link block py-2" 
+             [class.active]="currentPath === '/'" (click)="toggleMobileMenu()">Home</a>
+          <a routerLink="/predict" class="nav-link block py-2" 
+             [class.active]="currentPath === '/predict'" (click)="toggleMobileMenu()">Predict</a>
+          <a routerLink="/predictions" class="nav-link block py-2" 
+             [class.active]="currentPath === '/predictions'" (click)="toggleMobileMenu()">Predictions</a>
+          <a routerLink="/public-predictions" class="nav-link block py-2" 
+             [class.active]="currentPath === '/public-predictions'" (click)="toggleMobileMenu()">Public Predictions</a>
+          <a routerLink="/support" class="nav-link block py-2" 
+             [class.active]="currentPath === '/support'" (click)="toggleMobileMenu()">Support</a>
+          <a *ngIf="isAdmin" routerLink="/support/admin-support" class="nav-link block py-2" 
+             [class.active]="currentPath === '/support/admin-support'" (click)="toggleMobileMenu()">Admin</a>
+          <button (click)="logout(); toggleMobileMenu()" class="logout-btn w-full mt-4">
+            Logout
+          </button>
+        </ng-template>
+      </div>
+    </nav>
+  </div>
+</header>

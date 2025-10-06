@@ -1,0 +1,79 @@
+# ----------------------------------------
+# Build files
+# ----------------------------------------
+/target/
+/build/
+/out/
+
+# Gradle
+.gradle/
+/gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Maven
+.mvn/
+!mvn/wrapper/maven-wrapper.jar
+
+# ----------------------------------------
+# Logs & temporary files
+# ----------------------------------------
+*.log
+*.tmp
+*.pid
+*.seed
+*.swp
+*.bak
+*.old
+
+# ----------------------------------------
+# System files
+# ----------------------------------------
+.DS_Store
+Thumbs.db
+
+# ----------------------------------------
+# IDE configuration
+# ----------------------------------------
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# ----------------------------------------
+# Environment and secrets
+# ----------------------------------------
+# Application configuration with sensitive data
+application.properties
+application.yml
+application-dev.properties
+application-prod.properties
+.env
+
+# If you need default config examples:
+# commit only templates like these:
+!application-example.properties
+!application-example.yml
+
+# ----------------------------------------
+# OS specific
+# ----------------------------------------
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~

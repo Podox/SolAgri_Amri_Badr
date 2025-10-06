@@ -1,0 +1,38 @@
+.details-summary {
+  cursor: pointer;
+  outline: none;
+}
+
+.details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.prediction-card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.prediction-card:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  @apply px-3 py-1 rounded-full text-sm;
+}
+
+.badge-basic {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-advanced {
+  @apply bg-green-100 text-green-800;
+}
+
+.loading-spinner {
+  border-top-color: #059669;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+} 
